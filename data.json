@@ -1,0 +1,33 @@
+{
+  "potsByUser": {
+    "joeecooperrr@gmail.com": [
+      {
+        "id": 1764967794401,
+        "amount": 100,
+        "goal": "hols",
+        "unlockDate": "2025-12-25",
+        "createdAt": "2025-12-05T20:49:54.401Z",
+        "brokenAt": "2025-12-05T20:57:15.134Z",
+        "brokenEarly": true,
+        "fee": 0.5,
+        "payout": 99.5
+      },
+      {
+        "id": 1764968246424,
+        "amount": 100,
+        "goal": "Unnamed pot",
+        "unlockDate": "2025-12-04",
+        "createdAt": "2025-12-05T20:57:26.424Z",
+        "brokenAt": "2025-12-05T20:57:39.165Z",
+        "brokenEarly": false,
+        "fee": 0,
+        "payout": 100
+      }
+    ]
+  },
+  "users": {
+    "joeecooperrr@gmail.com": {
+      "password": "Pa55word"
+    }
+  }
+}

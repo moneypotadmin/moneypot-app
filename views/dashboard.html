@@ -1,0 +1,765 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MoneyPot – Dashboard (Demo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.1);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --radius-xl: 18px;
+      --radius-full: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 60%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .logout-form {
+      margin: 0;
+    }
+
+    .logout-form button {
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 0.4rem 0.9rem;
+      background: #020617;
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      border: 1px solid #374151;
+    }
+
+    .logout-form button:hover {
+      background: #0b1120;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+      font-size: 0.95rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px solid #4b5563;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .badge.accent {
+      border-color: rgba(74, 222, 128, 0.7);
+      background: var(--accent-soft);
+      color: #bbf7d0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+      padding: 1.2rem 1.3rem 1.4rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: radial-gradient(circle at top right, rgba(74, 222, 128, 0.13) 0, transparent 65%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      border: 1px solid #4b5563;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 550px) {
+      .field-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .field label {
+      color: var(--muted);
+    }
+
+    .input-shell {
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.5rem 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .input-shell span.prefix {
+      color: var(--muted);
+    }
+
+    .input-shell input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .input-shell input::placeholder {
+      color: #6b7280;
+    }
+
+    .lock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 550px) {
+      .lock-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .lock-copy {
+      color: var(--muted);
+    }
+
+    .lock-copy strong {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: var(--radius-full);
+      padding: 0.55rem 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.4);
+      white-space: nowrap;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      border-radius: var(--radius-full);
+      border: 1px solid #4b5563;
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+
+    .btn-secondary:hover {
+      background: #020617;
+      color: var(--text);
+    }
+
+    .fee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.75rem;
+    }
+
+    .fee-text {
+      color: var(--muted);
+    }
+
+    .fee-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-full);
+      border: 1px dashed #4b5563;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+    }
+
+    .summary-box {
+      border-radius: 16px;
+      padding: 0.7rem 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .summary-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #dcfce7 0, #22c55e 50%, #14532d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #022c22;
+    }
+
+    .summary-main {
+      font-weight: 500;
+    }
+
+    .summary-sub {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .pots-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .pots-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .pots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .pot {
+      border-radius: 14px;
+      padding: 0.7rem 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1f2937;
+    }
+
+    .pot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.2rem;
+    }
+
+    .pot-name {
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .pot-amount {
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .pot-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pot-tag {
+      font-size: 0.72rem;
+      margin-top: 0.3rem;
+      color: #86efac;
+    }
+
+    .pot-meta {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: 0.2rem;
+    }
+
+    .empty-state {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .error {
+      font-size: 0.8rem;
+      color: #fecaca;
+      margin-top: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MONEYPOT – DEMO</div>
+    <form class="logout-form" method="POST" action="/logout">
+      <button type="submit">Log out</button>
+    </form>
+  </header>
+
+  <main>
+    <div class="hero-kicker">Dashboard</div>
+    <h1>Your Money Pots</h1>
+    <p class="hero-subtitle">
+      Create time-locked pots to protect money from your own impulses. Pots are saved on the
+      backend per account, and you can break them early to see how a 0.5% fee would work.
+    </p>
+
+    <div class="badge-row">
+      <div class="badge accent">Logged in (demo account)</div>
+      <div class="badge">Pots stored in data.json on the server</div>
+      <div class="badge">No real payments yet</div>
+    </div>
+
+    <section class="layout">
+      <!-- Left: Create pot -->
+      <section class="card">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-title">Create a new Money Pot</div>
+            <div class="card-tag">Concept · Backend linked</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="amount">Amount to lock</label>
+              <div class="input-shell">
+                <span class="prefix">£</span>
+                <input id="amount" type="number" min="1" step="1" placeholder="250" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="date">Unlock date</label>
+              <div class="input-shell">
+                <input id="date" type="date" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="goal">Name your goal</label>
+            <div class="input-shell">
+              <input
+                id="goal"
+                type="text"
+                placeholder="Summer holiday, rent, tax bill..."
+              />
+            </div>
+          </div>
+
+          <div class="lock-row">
+            <p class="lock-copy">
+              Once locked, this pot <strong>won’t change</strong> in this demo.
+              You can break it to see the fee calculation.
+            </p>
+            <button class="btn-primary" type="button" id="lock-btn">
+              Lock this pot
+            </button>
+          </div>
+
+          <div class="fee-row">
+            <div class="fee-text">
+              Breaking your lock early triggers a small
+              <strong>0.5% fee</strong> on the amount you withdraw.
+            </div>
+            <div class="fee-pill">Discipline fee · 0.5%</div>
+          </div>
+
+          <div class="summary-box" id="summary-box">
+            <div class="summary-chip">£</div>
+            <div>
+              <div class="summary-main" id="summary-main">
+                Set an amount & date to preview your lock.
+              </div>
+              <div class="summary-sub" id="summary-sub">
+                This demo just stores pots on the backend – no real money moves yet.
+              </div>
+            </div>
+          </div>
+
+          <p class="error" id="form-error" style="display:none;"></p>
+        </div>
+      </section>
+
+      <!-- Right: List of pots -->
+      <section class="card">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="pots-card-title">Your current pots</div>
+          </div>
+          <p class="pots-subtitle">
+            Each pot shows whether it’s locked, unlocking today, unlocked, or broken, and
+            whether a 0.5% fee would apply.
+          </p>
+
+          <div id="pots-container">
+            <p class="empty-state">
+              Loading your pots…
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const amountInput = document.getElementById("amount");
+    const dateInput = document.getElementById("date");
+    const goalInput = document.getElementById("goal");
+    const lockBtn = document.getElementById("lock-btn");
+    const summaryMain = document.getElementById("summary-main");
+    const summarySub = document.getElementById("summary-sub");
+    const potsContainer = document.getElementById("pots-container");
+    const formError = document.getElementById("form-error");
+
+    function formatDate(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return null;
+      return d.toLocaleDateString(undefined, {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+    }
+
+    function daysUntil(unlockDateStr) {
+      if (!unlockDateStr) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const unlockDate = new Date(unlockDateStr + "T00:00:00");
+      if (isNaN(unlockDate.getTime())) return null;
+      const diffMs = unlockDate.getTime() - today.getTime();
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+
+    function statusLabel(pot) {
+      const d = daysUntil(pot.unlockDate);
+
+      if (pot.brokenAt) {
+        if (pot.brokenEarly) {
+          return `Broken early – 0.5% fee (£${(pot.fee ?? 0).toFixed(2)})`;
+        }
+        return "Broken – withdrawn (no fee)";
+      }
+
+      if (d === null) return "Status unknown";
+      if (d > 0) {
+        return `Locked – ${d} day${d === 1 ? "" : "s"} left`;
+      }
+      if (d === 0) {
+        return "Unlocks today";
+      }
+      const daysAgo = Math.abs(d);
+      return `Unlocked – ${daysAgo} day${daysAgo === 1 ? "" : "s"} ago`;
+    }
+
+    function updateSummary() {
+      const amount = amountInput.value;
+      const goal = goalInput.value.trim();
+      const dateLabel = formatDate(dateInput.value);
+
+      if (!amount && !goal && !dateLabel) {
+        summaryMain.textContent =
+          "Set an amount & date to preview your lock.";
+        summarySub.textContent =
+          "This demo just stores pots on the backend – no real money moves yet.";
+        return;
+      }
+
+      const label = goal || "your Money Pot";
+      const amountLabel = amount ? `£${amount}` : "an amount";
+
+      if (dateLabel) {
+        summaryMain.textContent = `${label}: locking ${amountLabel} until ${dateLabel}.`;
+        summarySub.textContent =
+          "Later we’ll enforce time locks and real payouts via a payment provider.";
+      } else {
+        summaryMain.textContent = `You’re planning to lock ${amountLabel} in ${label}.`;
+        summarySub.textContent =
+          "Choose an unlock date to complete the pot setup.";
+      }
+    }
+
+    function renderPots(pots) {
+      if (!pots || !pots.length) {
+        potsContainer.innerHTML =
+          '<p class="empty-state">You haven’t created any pots yet. Use the form on the left to make your first one.</p>';
+        return;
+      }
+
+      const html = [
+        '<div class="pots-grid">',
+        ...pots
+          .map((pot) => {
+            const unlockLabel = formatDate(pot.unlockDate) || pot.unlockDate;
+            const status = statusLabel(pot);
+            const createdLabel = pot.createdAt
+              ? new Date(pot.createdAt).toLocaleDateString()
+              : "";
+            const canBreak = !pot.brokenAt;
+
+            return `
+          <article class="pot">
+            <div class="pot-header">
+              <div class="pot-name">${pot.goal || "Unnamed pot"}</div>
+              <div class="pot-amount">£${pot.amount}</div>
+            </div>
+            <div class="pot-date">Unlocks: ${unlockLabel}</div>
+            <div class="pot-tag">${status}</div>
+            <div class="pot-meta">
+              Created: ${createdLabel || "unknown"}
+              ${pot.brokenAt ? ` · Broken: ${new Date(pot.brokenAt).toLocaleDateString()}` : ""}
+            </div>
+            ${
+              canBreak
+                ? `<button class="btn-secondary" type="button" data-pot-id="${pot.id}">Break pot</button>`
+                : ""
+            }
+          </article>`;
+          })
+          .join(""),
+        "</div>",
+      ].join("");
+
+      potsContainer.innerHTML = html;
+    }
+
+    async function loadPots() {
+      potsContainer.innerHTML =
+        '<p class="empty-state">Loading your pots…</p>';
+      try {
+        const res = await fetch("/api/pots");
+        if (!res.ok) {
+          throw new Error("Failed to load pots");
+        }
+        const pots = await res.json();
+        renderPots(pots);
+      } catch (err) {
+        console.error(err);
+        potsContainer.innerHTML =
+          '<p class="empty-state">Could not load pots from server.</p>';
+      }
+    }
+
+    async function handleCreatePot() {
+      formError.style.display = "none";
+      formError.textContent = "";
+
+      const amount = amountInput.value;
+      const goal = goalInput.value.trim();
+      const unlockDate = dateInput.value;
+
+      if (!amount || !unlockDate) {
+        formError.textContent = "Please enter an amount and an unlock date.";
+        formError.style.display = "block";
+        return;
+      }
+
+      lockBtn.disabled = true;
+      lockBtn.textContent = "Locking…";
+
+      try {
+        const res = await fetch("/api/pots", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ amount, goal, unlockDate }),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || "Failed to create pot");
+        }
+
+        amountInput.value = "";
+        goalInput.value = "";
+        dateInput.value = "";
+        updateSummary();
+        await loadPots();
+      } catch (err) {
+        console.error(err);
+        formError.textContent = err.message || "Something went wrong.";
+        formError.style.display = "block";
+      } finally {
+        lockBtn.disabled = false;
+        lockBtn.textContent = "Lock this pot";
+      }
+    }
+
+    async function handleBreakPot(id) {
+      if (!id) return;
+      const confirmBreak = confirm(
+        "This will simulate breaking the pot right now.\n\nIn the real app, this would move your money and charge a 0.5% fee if early.\n\nContinue?"
+      );
+      if (!confirmBreak) return;
+
+      try {
+        const res = await fetch(`/api/pots/${id}/break`, {
+          method: "POST",
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to break pot");
+        }
+
+        alert(data.message || "Pot broken.");
+        await loadPots();
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Something went wrong breaking the pot.");
+      }
+    }
+
+    // Event listeners
+    amountInput.addEventListener("input", updateSummary);
+    dateInput.addEventListener("input", updateSummary);
+    goalInput.addEventListener("input", updateSummary);
+    lockBtn.addEventListener("click", handleCreatePot);
+
+    // Event delegation for Break pot buttons
+    potsContainer.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-pot-id]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-pot-id");
+      handleBreakPot(id);
+    });
+
+    updateSummary();
+    loadPots();
+  </script>
+</body>
+</html>
+

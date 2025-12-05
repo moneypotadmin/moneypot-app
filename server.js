@@ -116,7 +116,7 @@ app.post("/register", (req, res) => {
     );
   }
 
-  // Hash password (sync is fine for demo)
+  // Hash password (sync is fine for this demo)
   const hash = bcrypt.hashSync(password, 10);
   const now = new Date().toISOString();
 
@@ -269,6 +269,11 @@ app.post("/api/pots/:id/break", requireLogin, (req, res) => {
           2
         )}.`,
   });
+});
+
+// ---- Fallback route: anything unmatched -> login ----
+app.use((req, res) => {
+  res.redirect("/login");
 });
 
 app.listen(PORT, () => {
